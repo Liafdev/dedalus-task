@@ -1,0 +1,33 @@
+{
+    "name": "Dedalus Task - Angular + Spring Boot",
+    "build": {
+      "dockerfile": "Dockerfile",
+      "context": "."
+    },
+    "remoteUser": "vscode",
+    "features": {
+      "ghcr.io/devcontainers/features/java:1": { "version": "21" },
+      "ghcr.io/devcontainers/features/common-utils:2": {},
+      "ghcr.io/devcontainers/features/git:1": {}
+    },
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-vscode.vscode-typescript-next",
+          "angular.ng-template",
+          "esbenp.prettier-vscode",
+          "vscjava.vscode-java-pack",
+          "vscjava.vscode-spring-boot-dashboard",
+          "redhat.java",
+          "vscjava.vscode-maven"
+        ]
+      }
+    },
+    "forwardPorts": [4200, 8080],
+    "postCreateCommand": "bash .devcontainer/postCreate.sh",
+    "mounts": [
+      "source=${localWorkspaceFolder},target=/workspaces/app,type=bind,consistency=cached"
+    ],
+    "workspaceFolder": "/workspaces/app"
+  }
+  

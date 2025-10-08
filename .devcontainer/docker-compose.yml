@@ -1,0 +1,8 @@
+# dedalus-task/docker-compose.yml
+services:
+  dedalus-task:
+    build: .
+    container_name: dedalus-task
+    ports:
+      - "4200:4200"   # Angular
+      - "8080:8080"   # Spring Boot

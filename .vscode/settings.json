@@ -1,0 +1,4 @@
+{
+  "task.allowAutomaticTasks": "on",
+  "java.compile.nullAnalysis.mode": "automatic"
+}

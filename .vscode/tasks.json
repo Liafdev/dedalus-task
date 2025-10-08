@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Angular: serve",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-lc",
+        "cd frontend && ( [ -f package-lock.json ] && npm ci || npm install ); npx ng serve --proxy-config src/proxy.conf.json --host 0.0.0.0 --port 4200 --no-interactive"
+      ],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Spring: boot run",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "cd backend && (./mvnw clean  spring-boot:run || mvn spring-boot:run)"],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Dev: frontend + backend",
+      "dependsOn": ["Angular: serve", "Spring: boot run"],
+      "dependsOrder": "parallel",
+      "runOptions": { "runOn": "folderOpen" }
+    }
+  ]
+}

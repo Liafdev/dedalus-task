@@ -1,0 +1,116 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-3">Sentence Analyzer</h1>
+
+          <!-- Toggle: Online / Offline -->
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="analyzeType"
+                [checked]="analyzeType() === 'Online'"
+                (change)="toggleAnalyzeType($any($event.target).checked)" />
+              <label class="form-check-label ms-2" for="analyzeType">
+                @if (analyzeType() === 'Online') { Online } @else { Offline }
+              </label>
+            </div>
+          </div>
+          
+          <!-- Toggle: Exclude Cyrillics | Include Cyrillics -->
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="cyrillics"
+                [checked]="cyrillics() === 'include'"
+                (change)="toggleCyrillics($any($event.target).checked)" />
+              <label class="form-check-label ms-2" for="cyrillics">
+                @if (cyrillics() === 'include') { Include Cyrillics } @else { Exclude Cyrillics }
+              </label>
+            </div>
+          </div>
+
+          <!-- Sentence input -->
+          <div class="mb-3">
+            <label for="sentence" class="form-label">Your sentence</label>
+            <input
+              id="sentence"
+              type="text"
+              class="form-control"
+              [class.is-invalid]="submitted() && sentenceCtrl.invalid"
+              [formControl]="sentenceCtrl"
+              placeholder="Type something to analyze…" />
+            @if (submitted() && sentenceCtrl.hasError('required')) {
+              <div class="invalid-feedback">
+                Please enter a sentence before analyzing.
+              </div>
+            }
+          </div>
+
+          <!-- Actions -->
+          <div class="d-flex gap-2 flex-wrap">
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              (click)="onAnalyze('vowels')"
+              [disabled]="!form.valid || loading()"
+              [attr.aria-busy]="isLoadingVowels() ? 'true' : null">
+              @if (isLoadingVowels()) {
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              }
+              Analyze Vowels
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              (click)="onAnalyze('consonants')"
+              [disabled]="!form.valid || loading()"
+              [attr.aria-busy]="isLoadingConsonants() ? 'true' : null">
+              @if (isLoadingConsonants()) {
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              }
+              Analyze Consonants
+            </button>
+          </div>
+
+          <!-- Result message -->
+          @let res = result();
+
+          @if (res) {
+            @if (res.status !== 'ok' && res.message) {
+              <div class="alert alert-danger mt-3" role="status">
+                {{ res.message }}
+              </div>
+            }
+            @else if (res.status === 'ok') {
+              @let entries = positiveCharEntries();
+
+              <div class="alert alert-info mt-3" role="status" aria-live="polite">
+                {{ res.totalCount }} {{ currentAction() }} found.
+
+                @if (res.totalCount > 0) {
+                  <ul class="list-group list-group-flush mt-2">
+                    @for (kv of entries; track kv.key) {
+                      <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="font-monospace">{{ kv.key }}: {{ kv.value }} occurences</span>
+                      </li>
+                    }
+                  </ul>
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
