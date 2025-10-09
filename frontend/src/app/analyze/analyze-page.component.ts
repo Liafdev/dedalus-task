@@ -21,9 +21,9 @@ type CyrillicsType = 'exclude' | 'include';
   },
 })
 export class AnalyzePageComponent {
-  private readonly fb = inject(FormBuilder);
-  private readonly api = inject(TextAnalyzeApi);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly fb : FormBuilder = inject(FormBuilder);
+  private readonly api : TextAnalyzeApi = inject(TextAnalyzeApi);
+  private readonly destroyRef : DestroyRef = inject(DestroyRef);
 
   //Signals
   analyzeType = signal<AnalyzeType>('Online');
