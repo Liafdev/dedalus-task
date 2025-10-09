@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+npx -y @angular/cli@latest config --global cli.completion.prompted true
+
 # Ensure tools we need are present (devcontainers usually have sudo)
 if ! command -v curl >/dev/null || ! command -v unzip >/dev/null; then
   sudo apt-get update

@@ -7,7 +7,7 @@
       "command": "bash",
       "args": [
         "-lc",
-        "cd frontend && ( [ -f package-lock.json ] && npm ci || npm install ); npx ng serve --proxy-config src/proxy.conf.json --host 0.0.0.0 --port 4200 --no-interactive"
+        "cd frontend && ( [ -f package-lock.json ] && npm ci || npm install ); npx ng serve --proxy-config src/proxy.conf.json --host 0.0.0.0 --port 4200"
       ],
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
@@ -21,8 +21,7 @@
     {
       "label": "Dev: frontend + backend",
       "dependsOn": ["Angular: serve", "Spring: boot run"],
-      "dependsOrder": "parallel",
-      "runOptions": { "runOn": "folderOpen" }
+      "dependsOrder": "parallel"
     }
   ]
 }

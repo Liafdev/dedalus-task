@@ -25,9 +25,7 @@
     },
     "forwardPorts": [4200, 8080],
     "postCreateCommand": "bash .devcontainer/postCreate.sh",
-    "mounts": [
-      "source=${localWorkspaceFolder},target=/workspaces/app,type=bind,consistency=cached"
-    ],
-    "workspaceFolder": "/workspaces/app"
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind"
   }
   

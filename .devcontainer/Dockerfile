@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y curl gnupg apt-transport-https ca-certi
  && chown -R vscode:vscode /workspaces
 
 USER vscode
-WORKDIR /workspaces/app
+WORKDIR /workspaces
 
 # Helpful envs
 ENV JAVA_HOME=/usr/lib/jvm/temurin-21-jdk
